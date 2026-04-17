@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Foundation — Dark Theme ─────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-neutral-800;
+  }
+
+  html {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-neutral-950 text-neutral-100 font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight text-neutral-100;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ─── Component Layer ────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Buttons ────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn rounded-xl bg-indigo-600 px-5 py-2.5 text-sm text-white
+           shadow-sm hover:bg-indigo-500 hover:shadow-glow active:scale-[0.98];
+  }
+
+  .btn-primary-lg {
+    @apply btn rounded-xl bg-indigo-600 px-7 py-3.5 text-base font-semibold text-white
+           shadow-sm hover:bg-indigo-500 hover:shadow-glow active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn rounded-xl border border-neutral-700 bg-neutral-800/70 px-5 py-2.5 text-sm text-neutral-300
+           hover:bg-neutral-800 hover:border-neutral-600 hover:text-neutral-100 active:scale-[0.98];
+  }
+
+  .btn-secondary-lg {
+    @apply btn rounded-xl border border-neutral-700 bg-neutral-800/70 px-7 py-3.5 text-base font-semibold text-neutral-300
+           hover:bg-neutral-800 hover:border-neutral-600 hover:text-neutral-100 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn rounded-lg px-3 py-2 text-sm text-neutral-400 hover:bg-neutral-800 hover:text-neutral-100;
+  }
+
+  /* ── Inputs ─────────────────────────── */
+  .input {
+    @apply w-full rounded-xl border border-neutral-700 bg-neutral-800/70 px-4 py-2.5 text-sm text-neutral-100
+           placeholder:text-neutral-500 transition-all duration-200
+           focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20;
+  }
+
+  /* ── Badge ──────────────────────────── */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .badge-brand   { @apply badge bg-indigo-500/15 text-indigo-400;   }
+  .badge-success { @apply badge bg-emerald-500/15 text-emerald-400; }
+  .badge-warning { @apply badge bg-amber-500/15 text-amber-400;   }
+  .badge-danger  { @apply badge bg-red-500/15 text-red-400;       }
+
+  /* ── Focus ──────────────────────────── */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950;
+  }
+
+  /* ── Sidebar ────────────────────────── */
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-neutral-400
+           transition-all duration-150 hover:bg-neutral-800 hover:text-neutral-100;
+  }
+
+  .sidebar-link-active {
+    @apply sidebar-link bg-neutral-800 text-neutral-100 hover:bg-neutral-800 hover:text-neutral-100;
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .gradient-text {
+    @apply bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    background: rgba(23, 23, 23, 0.70);
+  }
+
+  .glass-border {
+    @apply border border-neutral-800/70;
+  }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────────── */
+
+/* ─── Range Slider ───────────────────────────────────────────────────────────── */
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #262626;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #6366f1;
+  border: 2px solid #0a0a0a;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+}
+
+input[type="range"].slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+}
+
+input[type="range"].slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #6366f1;
+  border: 2px solid #0a0a0a;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply rounded-full bg-neutral-700; }
+::-webkit-scrollbar-thumb:hover { @apply bg-neutral-600; }
+
+/* ─── Accessibility ──────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  @apply bg-indigo-500/30 text-indigo-100;
+}
